@@ -48,7 +48,7 @@ Tema WordPress custom yang responsif dan siap pakai untuk platform pelatihan dan
    ```
 2. Clone repository ini ke folder `fresh-consultant`:
    ```bash
-   git clone <URL_REPO_GITHUB> fresh-consultant
+   git clone https://github.com/kevinadisuryanugraha/Fresh-Consultant.git fresh-consultant
    ```
 3. Buka **WP Admin → Appearance → Themes**, lalu klik **Activate** pada tema **Fresh Consultant**.
 

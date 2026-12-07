@@ -86,13 +86,14 @@ function fc_seed_initial_content(): void {
         $cert_items = array_slice(array_filter($dataset, static fn($i) => $i['sertifikasi'] === 'sertifikasi'), 0, 24);
         $noncert_items = array_slice(array_filter($dataset, static fn($i) => $i['sertifikasi'] === 'non-sertifikasi'), 0, 24);
 
-        foreach (array_merge($cert_items, $noncert_items) as $item) {
+        foreach (array_merge($cert_items, $noncert_items) as $order_idx => $item) {
             $post_id = wp_insert_post([
                 'post_title'   => $item['title'],
                 'post_name'    => $item['slug'],
                 'post_content' => $item['description'],
                 'post_status'  => 'publish',
                 'post_type'    => 'pelatihan',
+                'menu_order'   => $order_idx,
             ]);
 
             if ($post_id && !is_wp_error($post_id)) {

@@ -127,8 +127,8 @@ function fc_get_primary_nav_items(): array {
             'active'   => is_post_type_archive('pelatihan') || is_singular('pelatihan') || is_page_template('page-pelatihan.php'),
             'children' => [
                 ['label' => 'Semua Pelatihan', 'url' => $catalog_url],
-                ['label' => 'Program Sertifikasi', 'url' => add_query_arg('sertifikasi', 'sertifikasi', $catalog_url) . '#sertifikasi'],
-                ['label' => 'Program Non Sertifikasi', 'url' => add_query_arg('sertifikasi', 'non-sertifikasi', $catalog_url) . '#non-sertifikasi'],
+                ['label' => 'Program Sertifikasi', 'url' => add_query_arg('sertifikat', 'sertifikasi', $catalog_url) . '#sertifikasi'],
+                ['label' => 'Program Non Sertifikasi', 'url' => add_query_arg('sertifikat', 'non-sertifikasi', $catalog_url) . '#non-sertifikasi'],
                 ['label' => 'Pendaftaran Pelatihan', 'url' => $register_url],
             ],
         ],

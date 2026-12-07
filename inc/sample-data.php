@@ -656,6 +656,7 @@ function fc_query_trainings(array $args = []): array {
             'post_type'      => 'pelatihan',
             'post_status'    => 'publish',
             'posts_per_page' => -1,
+            'orderby'        => ['menu_order' => 'ASC', 'ID' => 'ASC'],
         ];
         $query = new WP_Query($wp_args);
         foreach ($query->posts as $wp_post) {
