@@ -16,25 +16,25 @@ $training_title = (string) ($args['training_title'] ?? '');
 
     <div class="fc-field">
       <label class="fc-label" for="sb-nama">Nama Lengkap<span class="fc-required">*</span></label>
-      <input id="sb-nama" class="fc-input" type="text" name="nama_lengkap" placeholder="Masukan nama lengkap" required>
+      <input id="sb-nama" class="fc-input" type="text" name="nama_lengkap" autocomplete="name" placeholder="Masukan nama lengkap" required>
       <span class="fc-error-msg"></span>
     </div>
 
     <div class="fc-field">
       <label class="fc-label" for="sb-perusahaan">Nama Perusahaan<span class="fc-required">*</span></label>
-      <input id="sb-perusahaan" class="fc-input" type="text" name="nama_perusahaan" placeholder="Masukan nama perusahaan" required>
+      <input id="sb-perusahaan" class="fc-input" type="text" name="nama_perusahaan" autocomplete="organization" placeholder="Masukan nama perusahaan" required>
       <span class="fc-error-msg"></span>
     </div>
 
     <div class="fc-field">
       <label class="fc-label" for="sb-email">Email<span class="fc-required">*</span></label>
-      <input id="sb-email" class="fc-input" type="email" name="email" placeholder="Masukan email" required>
+      <input id="sb-email" class="fc-input" type="email" name="email" autocomplete="email" placeholder="Masukan email" required>
       <span class="fc-error-msg"></span>
     </div>
 
     <div class="fc-field">
       <label class="fc-label" for="sb-hp">No Hp<span class="fc-required">*</span></label>
-      <input id="sb-hp" class="fc-input" type="tel" name="no_hp" placeholder="Masukan nomor HP Anda" required>
+      <input id="sb-hp" class="fc-input" type="tel" name="no_hp" autocomplete="tel" placeholder="Masukan nomor HP Anda" required>
       <span class="fc-error-msg"></span>
     </div>
 

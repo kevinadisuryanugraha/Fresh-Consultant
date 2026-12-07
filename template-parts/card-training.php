@@ -19,7 +19,7 @@ $is_offline = strtolower($mode_label) === 'offline';
 ?>
 <a class="fc-card" href="<?php echo esc_url($training['url']); ?>" data-fc-animate="up" data-fc-delay="<?php echo esc_attr((string) $delay); ?>">
   <div class="fc-card-thumb">
-    <img src="<?php echo esc_url($training['thumbnail_url']); ?>" alt="<?php echo esc_attr($training['short_title']); ?>" loading="lazy">
+    <img src="<?php echo esc_url($training['thumbnail_url']); ?>" alt="<?php echo esc_attr($training['short_title']); ?>" width="106" height="98" loading="lazy">
     <span class="fc-badge-mode<?php echo $is_offline ? ' is-offline' : ''; ?>"><?php echo esc_html($mode_label); ?></span>
   </div>
   <div class="fc-card-body">

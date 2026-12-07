@@ -74,6 +74,7 @@ body.fc-header-transparent .fc-header.is-scrolled {
   left: 0;
   right: 0;
   background-color: rgba(255, 255, 255, 0.98) !important;
+  background-image: none !important;
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--fc-border) !important;
   box-shadow: var(--fc-shadow-header);
