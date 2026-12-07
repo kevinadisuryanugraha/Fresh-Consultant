@@ -1,3 +1,12 @@
+#tentang-kami,
+#sertifikasi,
+#non-sertifikasi,
+#fc-sidebar-card,
+#site-footer,
+.fc-detail-block {
+  scroll-margin-top: calc(var(--fc-header-height) + 20px);
+}
+
 /* ==================== Page 1: Training Catalog ==================== */
 .fc-hero {
   position: relative;

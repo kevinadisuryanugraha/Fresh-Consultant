@@ -30,23 +30,34 @@ $register_url = fc_get_page_url('pendaftaran');
     </a>
 
     <nav class="fc-nav" aria-label="<?php esc_attr_e('Navigasi Utama', 'fresh-consultant'); ?>">
-      <?php foreach ($nav_items as $item) : ?>
-        <div class="fc-nav-item">
-          <a class="fc-nav-link<?php echo !empty($item['active']) ? ' is-active' : ''; ?>" href="<?php echo esc_url($item['url']); ?>">
-            <span><?php echo esc_html($item['label']); ?></span>
+      <?php if (function_exists('has_nav_menu') && has_nav_menu('primary')) : ?>
+        <?php
+        wp_nav_menu([
+            'theme_location' => 'primary',
+            'container'      => false,
+            'menu_class'     => 'fc-wp-nav-list',
+            'depth'          => 2,
+        ]);
+        ?>
+      <?php else : ?>
+        <?php foreach ($nav_items as $item) : ?>
+          <div class="fc-nav-item">
+            <a class="fc-nav-link<?php echo !empty($item['active']) ? ' is-active' : ''; ?>" href="<?php echo esc_url($item['url']); ?>">
+              <span><?php echo esc_html($item['label']); ?></span>
+              <?php if (!empty($item['children'])) : ?>
+                <?php echo fc_icon_svg('chevron-down'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+              <?php endif; ?>
+            </a>
             <?php if (!empty($item['children'])) : ?>
-              <?php echo fc_icon_svg('chevron-down'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+              <div class="fc-nav-dropdown" role="menu">
+                <?php foreach ($item['children'] as $child) : ?>
+                  <a href="<?php echo esc_url($child['url']); ?>" role="menuitem"><?php echo esc_html($child['label']); ?></a>
+                <?php endforeach; ?>
+              </div>
             <?php endif; ?>
-          </a>
-          <?php if (!empty($item['children'])) : ?>
-            <div class="fc-nav-dropdown" role="menu">
-              <?php foreach ($item['children'] as $child) : ?>
-                <a href="<?php echo esc_url($child['url']); ?>" role="menuitem"><?php echo esc_html($child['label']); ?></a>
-              <?php endforeach; ?>
-            </div>
-          <?php endif; ?>
-        </div>
-      <?php endforeach; ?>
+          </div>
+        <?php endforeach; ?>
+      <?php endif; ?>
     </nav>
 
     <div class="fc-header-actions">

@@ -133,10 +133,18 @@ body.fc-header-solid .fc-logo-dark,
   }
 }
 
-.fc-nav-item {
+.fc-nav-item,
+.fc-wp-nav-list > li {
   position: relative;
 }
 
+.fc-wp-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.fc-wp-nav-list > li > a,
 .fc-nav-link {
   display: inline-flex;
   align-items: center;
@@ -149,6 +157,7 @@ body.fc-header-solid .fc-logo-dark,
   transition: color 0.2s ease;
 }
 
+.fc-wp-nav-list > li > a::after,
 .fc-nav-link::after {
   content: '';
   position: absolute;
@@ -162,20 +171,29 @@ body.fc-header-solid .fc-logo-dark,
   transition: transform 0.22s ease;
 }
 
+.fc-wp-nav-list > li > a:hover::after,
+.fc-wp-nav-list > li.current-menu-item > a::after,
 .fc-nav-link:hover::after,
 .fc-nav-link.is-active::after {
   transform: scaleX(1);
 }
 
+.fc-wp-nav-list > li.current-menu-item > a,
 .fc-nav-link.is-active {
   font-weight: 600;
 }
 
+body.fc-header-solid .fc-wp-nav-list > li > a,
+.fc-header.is-scrolled .fc-wp-nav-list > li > a,
 body.fc-header-solid .fc-nav-link,
 .fc-header.is-scrolled .fc-nav-link {
   color: var(--fc-ink-900);
 }
 
+body.fc-header-solid .fc-wp-nav-list > li > a:hover,
+body.fc-header-solid .fc-wp-nav-list > li.current-menu-item > a,
+.fc-header.is-scrolled .fc-wp-nav-list > li > a:hover,
+.fc-header.is-scrolled .fc-wp-nav-list > li.current-menu-item > a,
 body.fc-header-solid .fc-nav-link:hover,
 body.fc-header-solid .fc-nav-link.is-active,
 .fc-header.is-scrolled .fc-nav-link:hover,
@@ -188,6 +206,7 @@ body.fc-header-solid .fc-nav-link.is-active,
   height: 14px;
 }
 
+.fc-wp-nav-list .sub-menu,
 .fc-nav-dropdown {
   position: absolute;
   top: calc(100% + 10px);
@@ -204,6 +223,8 @@ body.fc-header-solid .fc-nav-link.is-active,
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
+.fc-wp-nav-list > li:hover > .sub-menu,
+.fc-wp-nav-list > li:focus-within > .sub-menu,
 .fc-nav-item:hover .fc-nav-dropdown,
 .fc-nav-item:focus-within .fc-nav-dropdown {
   opacity: 1;
@@ -211,6 +232,7 @@ body.fc-header-solid .fc-nav-link.is-active,
   transform: translateY(0);
 }
 
+.fc-wp-nav-list .sub-menu a,
 .fc-nav-dropdown a {
   display: block;
   padding: 9px 12px;
@@ -220,6 +242,7 @@ body.fc-header-solid .fc-nav-link.is-active,
   font-weight: 500;
 }
 
+.fc-wp-nav-list .sub-menu a:hover,
 .fc-nav-dropdown a:hover {
   background: var(--fc-blue-50);
   color: var(--fc-blue-700);

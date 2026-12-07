@@ -2,8 +2,13 @@
   'use strict';
 
   document.addEventListener('DOMContentLoaded', function () {
-    document.body.classList.remove('fc-page-loading');
-    document.body.classList.add('fc-page-ready');
+    function resetPageTransitionState() {
+      document.body.classList.remove('fc-page-loading', 'fc-page-leaving');
+      document.body.classList.add('fc-page-ready');
+    }
+
+    resetPageTransitionState();
+    window.addEventListener('pageshow', resetPageTransitionState);
 
     var header = document.getElementById('site-header');
     function updateStickyHeader() {
@@ -61,39 +66,40 @@
       }
     });
 
-    // Smooth Page Transitions on internal navigation
+    // Smooth Page Transitions on internal navigation (delegated for AJAX cards)
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reducedMotion) {
-      document.querySelectorAll('a[href]').forEach(function (anchor) {
-        anchor.addEventListener('click', function (e) {
-          var href = anchor.getAttribute('href') || '';
-          if (
-            e.defaultPrevented ||
-            e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
-            anchor.target === '_blank' ||
-            href === '' ||
-            href.charAt(0) === '#' ||
-            href.indexOf('mailto:') === 0 ||
-            href.indexOf('tel:') === 0 ||
-            href.indexOf('javascript:') === 0
-          ) {
+      document.addEventListener('click', function (e) {
+        var anchor = e.target.closest('a[href]');
+        if (!anchor) return;
+
+        var href = anchor.getAttribute('href') || '';
+        if (
+          e.defaultPrevented ||
+          e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
+          anchor.target === '_blank' ||
+          href === '' ||
+          href.charAt(0) === '#' ||
+          href.indexOf('mailto:') === 0 ||
+          href.indexOf('tel:') === 0 ||
+          href.indexOf('javascript:') === 0
+        ) {
+          return;
+        }
+        try {
+          var targetUrl = new URL(anchor.href, window.location.href);
+          if (targetUrl.origin !== window.location.origin) return;
+          if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search && targetUrl.hash) {
             return;
           }
-          try {
-            var targetUrl = new URL(anchor.href, window.location.href);
-            if (targetUrl.origin !== window.location.origin) return;
-            if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search && targetUrl.hash) {
-              return;
-            }
-            e.preventDefault();
-            document.body.classList.add('fc-page-leaving');
-            setTimeout(function () {
-              window.location.href = targetUrl.href;
-            }, 160);
-          } catch (err) {
-            // Ignore malformed URLs
-          }
-        });
+          e.preventDefault();
+          document.body.classList.add('fc-page-leaving');
+          setTimeout(function () {
+            window.location.href = targetUrl.href;
+          }, 160);
+        } catch (err) {
+          // Ignore malformed URLs
+        }
       });
     }
   });

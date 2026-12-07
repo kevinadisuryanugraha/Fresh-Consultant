@@ -52,7 +52,7 @@ function fc_ajax_filter_trainings(): void {
     $metode = isset($_POST['metode']) ? sanitize_text_field(wp_unslash($_POST['metode'])) : '';
     $sertifikat = isset($_POST['sertifikat']) ? sanitize_text_field(wp_unslash($_POST['sertifikat'])) : '';
     $lokasi = isset($_POST['lokasi']) ? sanitize_text_field(wp_unslash($_POST['lokasi'])) : '';
-    $urutan = isset($_POST['urutan']) ? sanitize_text_field(wp_unslash($_POST['urutan'])) : 'terbaru';
+    $urutan = isset($_POST['urutan']) ? sanitize_text_field(wp_unslash($_POST['urutan'])) : '';
     $page_cert = isset($_POST['page_cert']) ? max(1, absint($_POST['page_cert'])) : 1;
     $page_noncert = isset($_POST['page_noncert']) ? max(1, absint($_POST['page_noncert'])) : 1;
 
@@ -114,8 +114,19 @@ function fc_ajax_submit_registration(): void {
     if (strlen(preg_replace('/\D+/', '', $no_hp)) < 9) {
         $errors['no_hp'] = 'Nomor HP/WhatsApp minimal 9 digit angka.';
     }
-    if ($source === 'wizard' && strlen($judul) < 3) {
-        $errors['judul_pelatihan'] = 'Judul pelatihan wajib diisi (minimal 3 karakter).';
+    if (strlen($kota) < 2) {
+        $errors['kota_pelatihan'] = 'Kota pelatihan wajib diisi.';
+    }
+    if (strlen($pesan) < 3) {
+        $errors['pesan'] = 'Pesan wajib diisi (minimal 3 karakter).';
+    }
+    if ($source === 'wizard') {
+        if (strlen($judul) < 3) {
+            $errors['judul_pelatihan'] = 'Judul pelatihan wajib diisi (minimal 3 karakter).';
+        }
+        if ($jumlah < 1) {
+            $errors['jumlah_peserta'] = 'Jumlah peserta minimal 1 orang.';
+        }
     }
 
     if (!empty($errors)) {

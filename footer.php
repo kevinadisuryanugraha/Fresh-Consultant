@@ -47,13 +47,24 @@ $social_links = [
 
       <div>
         <h2 class="fc-footer-title">Navigasi</h2>
-        <ul class="fc-footer-links">
-          <li><a href="<?php echo esc_url(home_url('/')); ?>">Beranda</a></li>
-          <li><a href="<?php echo esc_url($catalog_url . '#tentang-kami'); ?>">Tentang Kami</a></li>
-          <li><a href="<?php echo esc_url(fc_get_page_url('pendaftaran')); ?>">Kontak</a></li>
-          <li><a href="<?php echo esc_url($catalog_url . '#non-sertifikasi'); ?>">Artikel</a></li>
-          <li><a href="<?php echo esc_url($catalog_url . '#sertifikasi'); ?>">Aktivitas</a></li>
-        </ul>
+        <?php if (function_exists('has_nav_menu') && has_nav_menu('footer')) : ?>
+          <?php
+          wp_nav_menu([
+              'theme_location' => 'footer',
+              'container'      => false,
+              'menu_class'     => 'fc-footer-links',
+              'depth'          => 1,
+          ]);
+          ?>
+        <?php else : ?>
+          <ul class="fc-footer-links">
+            <li><a href="<?php echo esc_url(home_url('/')); ?>">Beranda</a></li>
+            <li><a href="<?php echo esc_url($catalog_url . '#tentang-kami'); ?>">Tentang Kami</a></li>
+            <li><a href="<?php echo esc_url(fc_get_page_url('pendaftaran')); ?>">Kontak</a></li>
+            <li><a href="<?php echo esc_url($catalog_url . '#non-sertifikasi'); ?>">Artikel</a></li>
+            <li><a href="<?php echo esc_url($catalog_url . '#sertifikasi'); ?>">Aktivitas</a></li>
+          </ul>
+        <?php endif; ?>
       </div>
 
       <div>

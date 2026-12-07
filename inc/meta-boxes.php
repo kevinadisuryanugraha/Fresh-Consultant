@@ -29,8 +29,10 @@ function fc_render_pelatihan_meta_box(WP_Post $post): void {
     wp_nonce_field('fc_save_pelatihan_meta', 'fc_pelatihan_meta_nonce');
 
     $fields = [
+        '_fc_short_title'       => __('Judul Ringkas Kartu (opsional)', 'fresh-consultant'),
         '_fc_certificate_badge' => __('Label Sertifikat Kompetensi', 'fresh-consultant'),
-        '_fc_date_label'        => __('Tanggal Pelaksanaan (contoh: 1 - 4 September 2026)', 'fresh-consultant'),
+        '_fc_date_label'        => __('Tanggal Kartu (contoh: 12 September 2026)', 'fresh-consultant'),
+        '_fc_detail_date_label' => __('Tanggal Halaman Detail (contoh: 1 - 4 September 2026)', 'fresh-consultant'),
         '_fc_status_label'      => __('Status & Metode (contoh: Akan datang (Online))', 'fresh-consultant'),
         '_fc_location_label'    => __('Kota / Lokasi (contoh: Yogyakarta)', 'fresh-consultant'),
         '_fc_category_label'    => __('Label Kategori Kartu (contoh: K3 & Safety)', 'fresh-consultant'),
@@ -82,8 +84,10 @@ function fc_save_pelatihan_meta(int $post_id): void {
     }
 
     $text_keys = [
+        '_fc_short_title',
         '_fc_certificate_badge',
         '_fc_date_label',
+        '_fc_detail_date_label',
         '_fc_status_label',
         '_fc_location_label',
         '_fc_category_label',

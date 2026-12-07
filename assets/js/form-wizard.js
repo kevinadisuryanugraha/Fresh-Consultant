@@ -200,10 +200,14 @@
     // Prefill from ?pelatihan= or localStorage draft
     try {
       var saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
-      Object.keys(saved).forEach(function (name) {
-        var el = wizardForm.querySelector('[name="' + name + '"]');
-        if (el && !el.value) el.value = saved[name];
-      });
+      if (saved && typeof saved === 'object') {
+        Object.keys(saved).forEach(function (name) {
+          var el = wizardForm.elements.namedItem(name);
+          if (el && typeof el.value === 'string' && !el.value) {
+            el.value = String(saved[name]);
+          }
+        });
+      }
     } catch (err) {
       // Ignore storage errors
     }

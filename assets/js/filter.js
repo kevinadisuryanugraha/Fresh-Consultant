@@ -45,7 +45,7 @@
       if (state.metode) params.set('metode', state.metode);
       if (state.sertifikat) params.set('sertifikat', state.sertifikat);
       if (state.lokasi) params.set('lokasi', state.lokasi);
-      if (state.urutan && state.urutan !== 'terbaru') params.set('urutan', state.urutan);
+      if (state.urutan) params.set('urutan', state.urutan);
       if (state.page_cert > 1) params.set('page_cert', String(state.page_cert));
       if (state.page_noncert > 1) params.set('page_noncert', String(state.page_noncert));
       var qs = params.toString();
