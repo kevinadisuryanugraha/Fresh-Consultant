@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 56" width="180" height="56" role="img" aria-label="ALPK3 Indonesia">
+  <rect width="180" height="56" rx="28" fill="#FFFFFF"/>
+  <g transform="translate(18, 10)">
+    <circle cx="18" cy="18" r="15" fill="#E8F5E9" stroke="#1B7F3A" stroke-width="1.5"/>
+    <path d="M18 6 L20.5 14 L29 14 L22 19 L24.5 27 L18 22 L11.5 27 L14 19 L7 14 L15.5 14 Z" fill="#1B7F3A"/>
+    <circle cx="18" cy="18" r="3.5" fill="#FFFFFF"/>
+  </g>
+  <text x="60" y="25" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#1B5E20" letter-spacing="0.4">ALPK3</text>
+  <text x="60" y="40" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2E7D32" letter-spacing="0.8">INDONESIA</text>
+</svg>
