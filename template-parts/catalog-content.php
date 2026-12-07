@@ -12,7 +12,7 @@ $kategori     = isset($_GET['kategori']) ? sanitize_text_field(wp_unslash($_GET[
 $metode       = isset($_GET['metode']) ? sanitize_text_field(wp_unslash($_GET['metode'])) : '';
 $sertifikat   = isset($_GET['sertifikat']) ? sanitize_text_field(wp_unslash($_GET['sertifikat'])) : '';
 $lokasi       = isset($_GET['lokasi']) ? sanitize_text_field(wp_unslash($_GET['lokasi'])) : '';
-$urutan       = isset($_GET['urutan']) ? sanitize_text_field(wp_unslash($_GET['urutan'])) : 'terbaru';
+$urutan       = isset($_GET['urutan']) ? sanitize_text_field(wp_unslash($_GET['urutan'])) : '';
 $page_cert    = isset($_GET['page_cert']) ? max(1, absint($_GET['page_cert'])) : 1;
 $page_noncert = isset($_GET['page_noncert']) ? max(1, absint($_GET['page_noncert'])) : 1;
 
@@ -76,7 +76,7 @@ $noncert_data = $show_noncert
             <div class="fc-filter-select-wrap">
               <label class="fc-sr-only" for="fc-filter-<?php echo esc_attr($key); ?>"><?php echo esc_html($cfg['label']); ?></label>
               <select id="fc-filter-<?php echo esc_attr($key); ?>" class="fc-filter-select" name="<?php echo esc_attr($key); ?>">
-                <option value="<?php echo $key === 'urutan' ? 'terbaru' : ''; ?>"><?php echo esc_html($cfg['label']); ?></option>
+                <option value=""><?php echo esc_html($cfg['label']); ?></option>
                 <?php foreach ($cfg['options'] as $opt_val => $opt_label) : ?>
                   <option value="<?php echo esc_attr($opt_val); ?>" <?php selected($selected, $opt_val); ?>>
                     <?php echo esc_html($opt_label); ?>

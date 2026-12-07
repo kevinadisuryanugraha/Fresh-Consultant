@@ -233,11 +233,12 @@
 .fc-detail-hero {
   background: var(--fc-bg-soft);
   padding: 32px 0 36px;
+  overflow-x: clip;
 }
 
 .fc-detail-hero-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   align-items: center;
 }
@@ -372,7 +373,7 @@
 /* Detail Body + Sidebar */
 .fc-detail-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
   padding: 36px 0 56px;
   align-items: start;
@@ -386,6 +387,7 @@
 }
 
 .fc-detail-main {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 34px;

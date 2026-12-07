@@ -23,13 +23,13 @@
       metode: (document.getElementById('fc-filter-metode') || {}).value || '',
       sertifikat: (document.getElementById('fc-filter-sertifikat') || {}).value || '',
       lokasi: (document.getElementById('fc-filter-lokasi') || {}).value || '',
-      urutan: (document.getElementById('fc-filter-urutan') || {}).value || 'terbaru',
+      urutan: (document.getElementById('fc-filter-urutan') || {}).value || '',
       page_cert: 1,
       page_noncert: 1
     };
 
     function hasActiveFilters() {
-      return Boolean(state.q || state.kategori || state.metode || state.sertifikat || state.lokasi || (state.urutan && state.urutan !== 'terbaru'));
+      return Boolean(state.q || state.kategori || state.metode || state.sertifikat || state.lokasi || state.urutan);
     }
 
     function updateResetButton() {
@@ -139,14 +139,14 @@
       resetBtn.addEventListener('click', function () {
         if (searchInput) searchInput.value = '';
         selects.forEach(function (select) {
-          select.value = select.name === 'urutan' ? 'terbaru' : '';
+          select.value = '';
         });
         state.q = '';
         state.kategori = '';
         state.metode = '';
         state.sertifikat = '';
         state.lokasi = '';
-        state.urutan = 'terbaru';
+        state.urutan = '';
         state.page_cert = 1;
         state.page_noncert = 1;
         applyFilterRequest();
